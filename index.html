@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="X — Words become codes. Convert text to secret code and decode it back.">
+  <title>X — Words become codes.</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <a class="brand" href="#" aria-label="X home">X</a>
+      <p class="tagline">Words become codes.</p>
+    </header>
+
+    <nav class="tabs" aria-label="Conversion mode">
+      <button class="tab active" type="button" data-mode="encode">Text to Secret Code</button>
+      <button class="tab" type="button" data-mode="decode">Secret Code to Text</button>
+    </nav>
+
+    <section class="panel" aria-live="polite">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" id="mode-label">CONVERTER 01</p>
+          <h1 id="mode-title">Text to Secret Code</h1>
+        </div>
+        <span class="mode-mark" aria-hidden="true">X</span>
+      </div>
+
+      <label for="input-text" id="input-label">Your text</label>
+      <textarea id="input-text" spellcheck="false" placeholder="Type or paste your text here..." rows="5"></textarea>
+      <div class="actions">
+        <button class="button secondary" id="paste-btn" type="button">Paste</button>
+        <button class="button secondary" id="clear-btn" type="button">Clear</button>
+        <button class="button primary" id="convert-btn" type="button">Convert</button>
+      </div>
+
+      <div class="result-heading">
+        <label for="output-text" id="output-label">Secret code</label>
+        <span id="result-status" class="status">Ready</span>
+      </div>
+      <div class="result-wrap">
+        <textarea id="output-text" rows="4" readonly placeholder="Your result will appear here..."></textarea>
+        <button class="copy-button" id="copy-btn" type="button" aria-label="Copy result" title="Copy result">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg>
+          Copy
+        </button>
+      </div>
+      <p class="hint" id="format-hint">Code format: A = 01, B = 02 ... Z = 26, Space = 00.</p>
+      <p class="message" id="message" role="status"></p>
+    </section>
+
+    <footer class="footer">
+      <p>X <span>·</span> A simple personal code system</p>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
